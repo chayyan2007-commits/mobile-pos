@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
-from . import APP_NAME
+from . import APP_NAME, DATA_FOLDER
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users(
@@ -60,9 +60,9 @@ def data_dir() -> Path:
     if override:
         path = Path(override)
     elif sys.platform == "win32":
-        path = Path(os.environ.get("LOCALAPPDATA", Path.home())) / APP_NAME
+        path = Path(os.environ.get("LOCALAPPDATA", Path.home())) / DATA_FOLDER
     else:
-        path = Path.home() / ".local" / "share" / APP_NAME
+        path = Path.home() / ".local" / "share" / DATA_FOLDER
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -133,7 +133,7 @@ def restore_from(con, source: Path):
     """Replace all data with a backup file, after checking it really is one."""
     source = Path(source).resolve()
     if not source.is_file():
-        raise ValueError("This file is not a valid MobilePOS backup.")
+        raise ValueError(f"This file is not a valid {APP_NAME} backup.")
     live = con.execute("PRAGMA database_list").fetchone()[2]
     if live and source.samefile(live):  # copying a database onto itself never finishes
         raise ValueError("This is the data already in use, not a backup.")
@@ -142,10 +142,10 @@ def restore_from(con, source: Path):
         ok = src.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         names = {r[0] for r in src.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if not ok or not TABLES <= names:
-            raise ValueError("This file is not a valid MobilePOS backup.")
+            raise ValueError(f"This file is not a valid {APP_NAME} backup.")
         src.backup(con)
         prepare(con)
     except sqlite3.DatabaseError as exc:
-        raise ValueError("This file is not a valid MobilePOS backup.") from exc
+        raise ValueError(f"This file is not a valid {APP_NAME} backup.") from exc
     finally:
         src.close()

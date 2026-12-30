@@ -1,4 +1,4 @@
-# Push a tag such as v1.0.1: Windows tests the code, builds MobilePOS.exe and puts it under Releases.
+# Push a tag such as v1.0.1: Windows tests the code, builds POS-System.exe and puts it under Releases.
 name: Windows exe
 on:
   push:
@@ -17,15 +17,15 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
       - run: >
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name MobilePOS
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name POS-System
           --icon pos/ui/assets/app.ico --add-data pos/ui/assets:pos/ui/assets main.py
       - name: Start the exe and check that it stays open
         shell: pwsh
         run: |
           $env:POS_DATA_DIR = "$env:RUNNER_TEMP\posdata"
-          $app = Start-Process dist\MobilePOS.exe -PassThru
+          $app = Start-Process dist\POS-System.exe -PassThru
           Start-Sleep 25
-          if ($app.HasExited) { throw "MobilePOS.exe closed with code $($app.ExitCode)" }
+          if ($app.HasExited) { throw "POS-System.exe closed with code $($app.ExitCode)" }
           if (-not (Test-Path "$env:POS_DATA_DIR\pos.db")) { throw "No database was created" }
           if (Test-Path "$env:POS_DATA_DIR\errors.log") { throw (Get-Content -Raw "$env:POS_DATA_DIR\errors.log") }
           taskkill /F /T /PID $app.Id
@@ -33,4 +33,4 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create $env:GITHUB_REF_NAME dist/MobilePOS.exe --title "MobilePOS $env:GITHUB_REF_NAME" --notes "Windows 10/11 (64-bit). Download MobilePOS.exe below and open it."
+        run: gh release create $env:GITHUB_REF_NAME dist/POS-System.exe --title "POS System $env:GITHUB_REF_NAME" --notes "Windows 10/11 (64-bit). Download POS-System.exe below and open it."

@@ -1,7 +1,7 @@
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QComboBox, QDialog, QFrame, QHBoxLayout, QLabel, QLineEdit, QVBoxLayout, QWidget
 
-from .. import services
+from .. import APP_NAME, services
 from . import motion, theme
 from .common import label, page, button
 from .settings import pin_box
@@ -14,7 +14,7 @@ class LoginDialog(QDialog):
         super().__init__()
         self.con, self.user = con, None
         self.first_run = not con.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-        self.setWindowTitle("MobilePOS")
+        self.setWindowTitle(APP_NAME)
         self.setFixedWidth(700)
         self.setMinimumHeight(430)
         pane = QFrame(objectName="brandPane")
@@ -25,7 +25,7 @@ class LoginDialog(QDialog):
         logo.setPixmap(theme.icon("nav-sale-off").pixmap(44, 44))
         side.addWidget(logo)
         side.addStretch(1)
-        side.addWidget(label(services.get_setting(con, "shop_name") or "MobilePOS", "net", wrap=True))
+        side.addWidget(label(services.get_setting(con, "shop_name") or APP_NAME, "net", wrap=True))
         side.addWidget(label("Sales, stock and profit", "quiet", wrap=True))
         form = QWidget()
         both = QHBoxLayout(self)

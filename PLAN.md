@@ -10,7 +10,7 @@ Mobile shop ko aik **offline** POS chahiye: stock/inventory, sale (stock khud ka
 | Screen (UI) | PySide6 (Qt 6) | PyQt6 jaisa hi hai, lekin license (LGPL) dukaan ko dene ke liye aasan |
 | Database | SQLite | Aik file, koi server nahi, bijli jane par bhi mehfooz (transactions) |
 | Charts | Apna simple bar chart (QPainter) | QtCharts ka license sakht (GPL) hai |
-| Exe | PyInstaller | `MobilePOS.exe`; dukaan par Python install nahi karna parega |
+| Exe | PyInstaller | `POS-System.exe`; dukaan par Python install nahi karna parega |
 
 ## Tabs
 1. **Sale**: product search ya category se select, cart, quantity, discount, payment (cash), "Sale complete". Phone ho to IMEI select karna lazmi. Stock se zyada bechna mumkin nahi.
@@ -53,7 +53,7 @@ build.bat          Windows par exe banane ke liye
 6. Testing, phir exe.
 
 ## Windows exe
-Linux par PyInstaller seedha Windows exe **nahi** bana sakta. Tareeqa: project kisi Windows PC par copy karo, Python install karo, `build.bat` chalao, `dist\MobilePOS.exe` mil jayegi. Yeh sirf aik dafa karna hai. Dukaan ke PC par Windows 10 ya 11 (64-bit) hona chahiye. Agar Windows PC na ho to Wine ya GitHub Actions ka raasta baad mein dekh lenge.
+Linux par PyInstaller seedha Windows exe **nahi** bana sakta. Tareeqa: project kisi Windows PC par copy karo, Python install karo, `build.bat` chalao, `dist\POS-System.exe` mil jayegi. Yeh sirf aik dafa karna hai. Dukaan ke PC par Windows 10 ya 11 (64-bit) hona chahiye. Agar Windows PC na ho to Wine ya GitHub Actions ka raasta baad mein dekh lenge.
 
 ## Abhi shamil nahi (baad mein add ho sakta hai)
 Printing, barcode scanner setup, udhaar khata, repair jobs, used phones, Easyload/JazzCash, kai computers (LAN). Farz kiya hai: **aik PC**, currency **Rs**, screen ki zaban English.

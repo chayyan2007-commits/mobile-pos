@@ -5,7 +5,7 @@ import traceback
 from PySide6.QtCore import QLockFile
 from PySide6.QtWidgets import QApplication
 
-from pos import db, services
+from pos import APP_NAME, db, services
 from pos.ui import theme
 from pos.ui.common import message
 from pos.ui.login import LoginDialog
@@ -42,7 +42,7 @@ def main():
     lock = QLockFile(str(db.data_dir() / "app.lock"))
     lock.setStaleLockTime(0)
     if not lock.tryLock(100):
-        message(None, "MobilePOS", "MobilePOS is already open.")
+        message(None, APP_NAME, f"{APP_NAME} is already open.")
         return 0
 
     con = db.connect(db.data_dir() / "pos.db")

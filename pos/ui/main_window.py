@@ -2,7 +2,7 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import (QButtonGroup, QFrame, QHBoxLayout, QMainWindow, QSizePolicy,
                                QStackedWidget, QToolButton, QVBoxLayout, QWidget)
 
-from .. import services
+from .. import APP_NAME, services
 from . import motion, theme
 from .common import button, label
 from .history import HistoryTab
@@ -85,8 +85,8 @@ class MainWindow(QMainWindow):
 
     def update_title(self):
         name = services.get_setting(self.con, "shop_name")
-        self.setWindowTitle(f"{name} - MobilePOS" if name else "MobilePOS")
-        self.shop.setText(name or "MobilePOS")
+        self.setWindowTitle(f"{name} - {APP_NAME}" if name else APP_NAME)
+        self.shop.setText(name or APP_NAME)
 
     def logout(self):
         self.logged_out = True
